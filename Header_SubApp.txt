@@ -43,5 +43,5 @@ scale | 0.7
 #
 # 📝 page-key | title | image link | sub-title | (optional) size of this page's picture ⤵️
 #
-screen-fc-home | — | https://i.postimg.cc/bwm6CsPv/Fuki_1.png | —
-screen-fc-chart | — | https://i.postimg.cc/bwm6CsPv/Fuki_1.png | — | 0.4
+screen-fc-home | VA Fuki | https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png | Chart Data
+screen-fc-chart | VA Fuki | https://i.postimg.cc/7YhrDb9B/Fuki-portal-image.png | Chart Data | 0.4
