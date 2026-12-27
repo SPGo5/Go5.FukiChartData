@@ -1,0 +1,11 @@
+# texts.txt (Go5.FukiChartData) — the messages of the app.  Format:   name | text   (# = note, keep the  | ).  A line that is MISSING uses the built-in text.
+# {id} is replaced by the person's ID code.
+#
+# the instruction above the list of charts
+pick | Choose a chart:
+# a chart whose tab holds no data yet (only the placeholder line "[ Paste ... data here ]")
+no-data | No data available yet. Please request it from SPGo.
+# no chart file for this person in the chart folder (pop-up)
+no-file | No chart file found for {id} yet. Please request it from SPGo.
+# the same, as the line shown on the home screen
+no-charts | No charts available yet. Please request them from SPGo.

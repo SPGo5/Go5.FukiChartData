@@ -1,0 +1,4 @@
+# links.txt (Go5.FukiChartData) — web addresses and pictures used on the pages.  Format:   name | link   (# = note, keep the  | )
+# This app has no extra picture or address yet: its logo and favicon are on the lines  logo | …  and  favicon | …  of Header_App.txt, the splash pictures are in splashes.txt.
+# A line that is EMPTY hides that picture. A line that is MISSING uses the built-in address. Pictures must be DIRECT image links.
+super-portal | https://spgo5.github.io/Go5/

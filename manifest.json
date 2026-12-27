@@ -1,0 +1,14 @@
+{
+  "name": "Fuki Charts",
+  "short_name": "Fuki Charts",
+  "description": "Fuki divisional chart data",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#00004a",
+  "theme_color": "#00004a",
+  "icons": [
+    { "src": "https://i.postimg.cc/bwm6CsPv/Fuki_1.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://i.postimg.cc/bwm6CsPv/Fuki_1.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
