@@ -11,7 +11,7 @@
   RULES (same as every SPGo app):
   1. PRESSABLE = shared class "sp-btn" (Main Button = sp-btn sp-btn--main, Small Button = sp-btn sp-btn--std). Never restyle a button locally.
   2. TEXT = the shared roles: sp-hint (instruction), sp-status (loading / empty / errors), sp-impact (the chart name), sp-comment (text inside the result box). No local font, size or colour.
-  3. HEADER = <div class="sp-header"> (Header_App.txt / Header_SubApp.txt). FOOTER = <div class="sp-footer" data-stat="visits_fukicharts">.
+  3. HEADER = <div class="sp-header"> (Header_App.txt / Header_SubApp.txt). FOOTER = <div class="sp-footer" data-stat="visits_fukichartdata">.
   4. POP-UP = the Notice Pop-up (.sp-pop / .sp-pop-card light-box / .sp-pop-x). Never alert().
   5. NEVER redeclare spgo-core.js globals with let/const/var. Assign only.  6. Red only for the exit button and warning text.
   7. Every picture link lives in a txt file (Header_App.txt: logo / favicon), never in the code. App messages live in texts.txt.
@@ -24,8 +24,8 @@
     A tab that holds nothing but the placeholder line "[ Paste ALP D6 data here ]" = no data yet: the page says so (texts.txt: no-data).
   - Buttons: one Small Button per chart on the home screen -> the chart screen (the chart name, Copy All, the text). Back = the list.
   - Google sign-in redirect address = this page's address -> add  https://spgo5.github.io/Go5.FukiChartData/index.html  in Google Cloud Console.
-  - Visit counter uses Stats sheet key "visits_fukicharts" (add the row to enable).
-  - Logo: Header_App.txt (logo | link). Page headers: Header_SubApp.txt. Splash pictures: splashes.txt. Messages: texts.txt.
+  - Visit counter uses Stats sheet key "visits_fukichartdata" (add the row to enable).
+  - Logo: Header_App.txt (logo | link). Page headers: Header_SubApp.txt. Splash pictures: /Go5.SHARED/splashes-fuki.txt (shared with DSS Fuki), then splashes.txt of this app if the shared one is empty. Messages: texts.txt.
   ════════════════════════════════════════════════════════════
 -->
 <!DOCTYPE html>
@@ -53,7 +53,7 @@
 .brand-logo[src=""], img.sp-loading-img[src=""] { display: none; }   /* no logo yet (Header_App.txt: logo | …): no empty picture */
 .fc-wrap { position: relative; z-index: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; }
 .fc-wrap > div { width: 100%; }
-.fc-text.result-box { width: 100%; box-sizing: border-box; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }   /* the chart text: one line per line of the sheet; the font is the shared .sp-comment */
+.fc-text.result-box { width: 100%; box-sizing: border-box; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }   /* the chart text: one line per line of the sheet; the font is the shared .sp-data */
 </style>
 </head>
 <body>
@@ -110,7 +110,7 @@
     <span style="font-family:'Cinzel',serif;font-size:14px;color:white;">Sign in with Google</span>
   </div>
   <div id="login-error-fc" class="sp-status" style="margin-top:16px;display:none;max-width:320px;text-align:center;"></div>
-  <div class="sp-footer" data-stat="visits_fukicharts"></div>
+  <div class="sp-footer" data-stat="visits_fukichartdata"></div>
 </div>
 
 <!-- VERIFYING -->
@@ -144,11 +144,11 @@
   <div class="fc-wrap sp-blocks">
     <div class="sp-block">
       <div class="sp-hint" id="fc-pick"></div>
-      <div class="sp-choice-row" id="fc-list"></div>
+      <div class="sp-chip-grid" id="fc-list"></div>
       <div class="sp-status" id="fc-none" style="display:none;"></div>
     </div>
   </div>
-  <div class="sp-footer" data-stat="visits_fukicharts"></div>
+  <div class="sp-footer" data-stat="visits_fukichartdata"></div>
 </div>
 
 <!-- ONE CHART -->
@@ -162,13 +162,16 @@
   <div class="fc-wrap sp-blocks">
     <div class="sp-block">
       <div class="sp-impact" id="fc-title"></div>
-      <button class="sp-btn sp-btn--main sp-noshot" id="fc-copy" type="button" onclick="fcCopy()">Copy All</button>
     </div>
     <div class="sp-block">
-      <div class="result-box fc-text sp-comment" id="fc-text"></div>
+      <div class="sp-icon-row sp-noshot" id="fc-copy-row">
+        <span id="fc-copy-msg" class="sp-icon-msg">Copied!</span>
+        <span class="sp-tappable sp-tappable--icon" id="fc-copy" role="button" tabindex="0" aria-label="Copy all as text" onclick="fcCopy()">📄</span>
+      </div>
+      <div class="result-box fc-text sp-data" id="fc-text"></div>
     </div>
   </div>
-  <div class="sp-footer" data-stat="visits_fukicharts"></div>
+  <div class="sp-footer" data-stat="visits_fukichartdata"></div>
 </div>
 
 <!-- Message pop-up -->
@@ -431,8 +434,8 @@ function fcOpen(name) {
     document.getElementById('fc-title').textContent = name;
     fcCurrentText = d.empty ? '' : (d.data || '');
     box.textContent = fcCurrentText || fcT('no-data');
-    btn.disabled = !fcCurrentText; btn.classList.toggle('grayed', !fcCurrentText);     // nothing to copy: dimmed, not removed
-    btn.textContent = 'Copy All'; if (fcCopyTimer) { clearTimeout(fcCopyTimer); fcCopyTimer = null; }
+    btn.style.visibility = fcCurrentText ? '' : 'hidden';     // nothing to copy: no icon
+    document.getElementById('fc-copy-msg').style.opacity = 0; if (fcCopyTimer) { clearTimeout(fcCopyTimer); fcCopyTimer = null; }
     goTo('screen-fc-chart');
   });
 }
@@ -440,9 +443,9 @@ function fcBack() { goTo('screen-fc-home'); }
 function fcCopy() {
   if (!fcCurrentText) return;
   const done = function () {
-    const b = document.getElementById('fc-copy'); b.textContent = 'Copied ✓';
+    const m = document.getElementById('fc-copy-msg'); m.style.opacity = 1;
     if (fcCopyTimer) clearTimeout(fcCopyTimer);
-    fcCopyTimer = setTimeout(function () { b.textContent = 'Copy All'; fcCopyTimer = null; }, 2000);
+    fcCopyTimer = setTimeout(function () { m.style.opacity = 0; fcCopyTimer = null; }, 2000);
   };
   const fallback = function () {
     const ta = document.createElement('textarea'); ta.value = fcCurrentText; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
@@ -460,7 +463,7 @@ document.addEventListener('click', function(e) {
 });
 function fcStart() {
   const pop = document.getElementById('fc-pop'); pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('.sp-pop-x')) fcClosePop(); });
-  SPGo.splash({ list: 'splashes.txt', fallback: [], key: 'fukicharts_last_splash', splash: 'fc-splash-bg' });
+  SPGo.splash({ list: ['/Go5.SHARED/splashes-fuki.txt', 'splashes.txt'], fallback: [], key: 'fukicharts_last_splash', splash: 'fc-splash-bg' });
   SPGo.footer();
   SPGo.header();
   checkOAuthReturn();
