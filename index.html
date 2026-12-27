@@ -367,6 +367,7 @@ function getTimeGreeting() { const h = new Date().getHours(); return h<12?'Good 
 // ================================================================
 const FC_TEXT = {      // built-in defaults; texts.txt (name | text) overrides them. {id} = the person's ID code
   'pick': 'Choose a chart:',
+  'important': 'D1, D9',
   'no-data': 'No data available yet. Please request it from SPGo.',
   'no-file': 'No chart file found for {id} yet. Please request it from SPGo.',
   'no-charts': 'No charts available yet. Please request them from SPGo.'
@@ -419,8 +420,9 @@ function fcEnter() {
     fcCharts = d.charts || [];
     if (!fcCharts.length) { none.textContent = fcT('no-charts'); none.style.display = ''; return; }
     pick.textContent = fcT('pick');
+    const fcImportant = fcT('important').split(/[\s,;]+/);      // the most important charts (texts.txt, key important) = Highlighted Button
     fcCharts.forEach(function (name) {
-      const b = fcEl('button', 'sp-btn sp-btn--std', name); b.type = 'button'; b.onclick = function () { fcOpen(name); };
+      const b = fcEl('button', 'sp-btn sp-btn--std' + (fcImportant.indexOf(name) >= 0 ? ' sp-btn--hl' : ''), name); b.type = 'button'; b.onclick = function () { fcOpen(name); };
       list.appendChild(b);
     });
   });
