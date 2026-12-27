@@ -3,6 +3,7 @@
 #
 # the instruction above the list of charts
 pick | Choose a chart:
+important | D1, D9
 # a chart whose tab holds no data yet (only the placeholder line "[ Paste ... data here ]")
 no-data | No data available yet. Please request it from SPGo.
 # no chart file for this person in the chart folder (pop-up)
